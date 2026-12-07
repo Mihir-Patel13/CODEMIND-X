@@ -5,6 +5,7 @@ import {
   Controls,
   MiniMap,
   MarkerType,
+  useNodesState,
   type Node,
   type Edge,
 } from '@xyflow/react'
@@ -167,6 +168,12 @@ export function DependencyGraphView({ scanId, onOpenFile }: DependencyGraphViewP
     }
   }, [graphData, selectedNodeId])
 
+  const [nodes, setNodes, onNodesChange] = useNodesState<Node>([])
+
+  useEffect(() => {
+    setNodes(flowNodes)
+  }, [flowNodes, setNodes])
+
   return (
     <div className="space-y-4">
       {/* Toolbar */}
@@ -209,23 +216,21 @@ export function DependencyGraphView({ scanId, onOpenFile }: DependencyGraphViewP
 
       {/* Main Split */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div
-          className="lg:col-span-9 animate-card-3d panel-3d h-[68vh] rounded-xl border border-[#1f2336] bg-[#08090f] overflow-hidden relative"
-          style={{ animationDelay: '70ms' }}
-        >
+        <div className="lg:col-span-9 panel-3d h-[68vh] rounded-xl border border-[#1f2336] bg-[#08090f] overflow-hidden relative">
           {loading ? (
             <div className="flex h-full items-center justify-center gap-2 text-xs text-slate-400">
               <RefreshCw className="h-4 w-4 animate-spin text-violet-400" />
               Building dependency graph...
             </div>
-          ) : flowNodes.length === 0 ? (
+          ) : nodes.length === 0 ? (
             <div className="flex h-full items-center justify-center text-xs text-slate-500">
               No Python modules found to visualize.
             </div>
           ) : (
             <ReactFlow
-              nodes={flowNodes}
+              nodes={nodes}
               edges={flowEdges}
+              onNodesChange={onNodesChange}
               fitView
               onNodeClick={(_, node) => setSelectedNodeId(node.id)}
               onPaneClick={() => setSelectedNodeId(null)}

@@ -390,7 +390,7 @@ export function App() {
           </div>
 
           {/* Unified Source Scanner Bar */}
-          <div className="flex flex-1 max-w-3xl items-center gap-2">
+          <div className="flex flex-1 min-w-0 flex-wrap items-center gap-2 max-w-full xl:max-w-3xl">
             <div className="flex rounded-lg border border-[#24283d] bg-[#08090f] p-0.5 shrink-0">
               {!isPublic && (
                 <button
@@ -499,19 +499,19 @@ export function App() {
                   e.preventDefault()
                   void runGitHubScan(githubUrl, githubBranch)
                 }}
-                className="flex flex-1 items-center gap-2"
+                className="flex flex-1 min-w-0 flex-wrap items-center gap-2"
               >
                 <input
                   value={githubUrl}
                   onChange={(e) => setGithubUrl(e.target.value)}
                   placeholder="https://github.com/owner/repo or owner/repo"
-                  className="flex-1 rounded-lg border border-[#24283d] bg-[#08090f] px-3 py-1.5 font-mono text-xs text-slate-100 placeholder:text-slate-500 focus:border-sky-500 focus:outline-none"
+                  className="min-w-[170px] flex-1 rounded-lg border border-[#24283d] bg-[#08090f] px-3 py-1.5 font-mono text-xs text-slate-100 placeholder:text-slate-500 focus:border-sky-500 focus:outline-none"
                 />
                 <input
                   value={githubBranch}
                   onChange={(e) => setGithubBranch(e.target.value)}
                   placeholder="branch (opt)"
-                  className="w-24 rounded-lg border border-[#24283d] bg-[#08090f] px-2.5 py-1.5 font-mono text-xs text-slate-100 placeholder:text-slate-500 focus:border-sky-500 focus:outline-none"
+                  className="w-24 shrink-0 rounded-lg border border-[#24283d] bg-[#08090f] px-2.5 py-1.5 font-mono text-xs text-slate-100 placeholder:text-slate-500 focus:border-sky-500 focus:outline-none"
                 />
                 <button
                   type="submit"

@@ -31,7 +31,7 @@
   }
   100% {
     opacity: 1;
-    transform: perspective(1000px) rotateX(0deg) translateY(0px) scale(1);
+    transform: none;
   }
 }
 
@@ -42,7 +42,7 @@
   }
   100% {
     opacity: 1;
-    transform: perspective(1400px) rotateX(0deg) translateY(0px) scale(1);
+    transform: none;
   }
 }
 
@@ -53,7 +53,7 @@
   }
   100% {
     opacity: 1;
-    transform: perspective(1200px) rotateX(0deg) translateY(0px) scale(1);
+    transform: none;
   }
 }
 
