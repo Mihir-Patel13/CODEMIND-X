@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import {
-  BrainCircuit,
   FolderSearch,
   Github,
   Upload,
@@ -32,6 +31,8 @@ import type {
   ScanSummary,
 } from './types/api'
 import { Tilt3D } from './components/Tilt3D'
+import { HoloField3D } from './components/HoloField3D'
+import { HoloCore3D } from './components/HoloCore3D'
 import { DirectoryPickerModal } from './components/DirectoryPickerModal'
 import { CodeViewerModal } from './components/CodeViewerModal'
 import { OverviewTab } from './components/OverviewTab'
@@ -342,14 +343,17 @@ export function App() {
 
   return (
     <div className="relative min-h-screen bg-[#08090f] text-slate-100 flex flex-col overflow-x-hidden">
+      {/* Real-Time 3D Neural Starfield + Geodesic Projection */}
+      <HoloField3D />
+
       {/* Ambient 3D Space Grid & Floating Depth Orbs */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <div className="absolute -top-32 left-1/4 h-96 w-96 rounded-full bg-violet-600/10 blur-3xl orb-3d" />
+        <div className="absolute -top-32 left-1/4 h-96 w-96 rounded-full bg-violet-600/15 blur-3xl orb-3d" />
         <div
-          className="absolute top-1/3 -right-24 h-80 w-80 rounded-full bg-sky-500/10 blur-3xl orb-3d"
+          className="absolute top-1/3 -right-24 h-80 w-80 rounded-full bg-sky-500/15 blur-3xl orb-3d"
           style={{ animationDelay: '-5s' }}
         />
-        <div className="absolute inset-x-0 top-0 h-[420px] bg-grid-3d opacity-70" />
+        <div className="absolute inset-x-0 top-0 h-[440px] bg-grid-3d opacity-80" />
       </div>
 
       {/* Hidden file inputs for remote folder/ZIP uploads */}
@@ -373,8 +377,8 @@ export function App() {
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
           {/* Brand */}
           <div className="flex items-center gap-3">
-            <div className="brand-cube-3d flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-sky-500 shadow-lg shadow-violet-600/25">
-              <BrainCircuit className="h-5 w-5 text-white" />
+            <div className="brand-cube-3d relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600/80 to-sky-500/80 border border-sky-400/40 shadow-lg shadow-violet-600/35">
+              <HoloCore3D size={40} />
             </div>
             <div>
               <div className="flex items-center gap-2">
@@ -667,13 +671,11 @@ export function App() {
 
         {!authBlocked && !activeScan ? (
           <div className="mx-auto max-w-2xl mt-12">
-            <Tilt3D intensity={5} className="rounded-2xl border border-[#1f2336] bg-[#10121c]/90 p-8 text-center shadow-2xl panel-3d">
-              <div className="relative mx-auto mb-5 flex h-20 w-20 items-center justify-center preserve-3d">
-                <div className="hero-orbit-ring absolute inset-0 rounded-full border border-sky-400/40 shadow-[0_0_18px_rgba(56,189,248,0.25)]" />
-                <div className="hero-orbit-ring-reverse absolute inset-1 rounded-full border border-violet-400/40" />
-                <div className="brand-cube-3d flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600/40 to-sky-500/40 border border-violet-500/40">
-                  <BrainCircuit className="h-7 w-7 text-sky-300" />
-                </div>
+            <Tilt3D intensity={6} className="rounded-2xl border border-[#1f2336] bg-[#10121c]/90 p-8 text-center shadow-2xl panel-3d">
+              <div className="relative mx-auto mb-5 flex h-28 w-28 items-center justify-center preserve-3d">
+                <div className="hero-orbit-ring absolute inset-0 rounded-full border border-sky-400/45 shadow-[0_0_24px_rgba(56,189,248,0.35)]" />
+                <div className="hero-orbit-ring-reverse absolute inset-2 rounded-full border border-violet-400/45" />
+                <HoloCore3D size={104} />
               </div>
               <h2 className="text-lg font-bold text-white">
                 Analyze Any GitHub Repository or Uploaded Project

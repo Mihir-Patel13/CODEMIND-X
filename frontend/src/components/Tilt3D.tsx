@@ -9,12 +9,12 @@ interface Tilt3DProps {
 }
 
 /**
- * Interactive pointer-tracking 3D perspective card with optional specular glare.
+ * Interactive pointer-tracking 3D perspective card with holographic HUD corners and glare.
  */
 export function Tilt3D({
   children,
   className = '',
-  intensity = 7,
+  intensity = 8,
   glare = true,
   staggerMs = 0,
 }: Tilt3DProps) {
@@ -39,18 +39,18 @@ export function Tilt3D({
 
   return (
     <div
-      className="perspective-1000 animate-card-3d"
+      className="perspective-1200 animate-card-3d"
       style={staggerMs ? { animationDelay: `${staggerMs}ms` } : undefined}
     >
       <div
         ref={cardRef}
         onMouseMove={handleMove}
         onMouseLeave={handleLeave}
-        className={`relative transition-transform duration-300 ease-out will-change-transform ${className}`}
+        className={`hud-corners relative transition-transform duration-300 ease-out will-change-transform ${className}`}
         style={{
           transformStyle: 'preserve-3d',
           transform: tilt.active
-            ? `rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg) translateZ(8px)`
+            ? `rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg) translateZ(12px)`
             : 'rotateX(0deg) rotateY(0deg) translateZ(0px)',
         }}
       >
@@ -60,11 +60,13 @@ export function Tilt3D({
             className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300"
             style={{
               opacity: tilt.active ? 1 : 0,
-              background: `radial-gradient(360px circle at ${tilt.gx}% ${tilt.gy}%, rgba(139, 92, 246, 0.16), rgba(56, 189, 248, 0.08) 40%, transparent 72%)`,
+              background: `radial-gradient(380px circle at ${tilt.gx}% ${tilt.gy}%, rgba(56, 189, 248, 0.2), rgba(168, 85, 247, 0.12) 42%, transparent 74%)`,
             }}
           />
         )}
-        {children}
+        <div style={{ transform: tilt.active ? 'translateZ(10px)' : 'none', transition: 'transform 0.25s ease' }}>
+          {children}
+        </div>
       </div>
     </div>
   )
