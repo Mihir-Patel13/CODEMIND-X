@@ -44,8 +44,8 @@ export function DirectoryPickerModal({
   if (!open) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-      <div className="w-full max-w-3xl rounded-xl border border-[#24283d] bg-[#10121c] shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 perspective-1000">
+      <div className="animate-modal-3d panel-3d w-full max-w-3xl rounded-xl border border-[#24283d] bg-[#10121c] shadow-2xl overflow-hidden">
         <div className="flex items-center justify-between border-b border-[#1f2336] px-5 py-4">
           <div className="flex items-center gap-2.5">
             <FolderOpen className="h-5 w-5 text-violet-400" />
@@ -148,7 +148,7 @@ export function DirectoryPickerModal({
                 return (
                   <div
                     key={dir}
-                    className="flex items-center justify-between px-3 py-2 hover:bg-[#141726] transition"
+                    className="row-3d flex items-center justify-between px-3 py-2 hover:bg-[#141726] transition"
                   >
                     <button
                       onClick={() => void loadPath(dir)}
@@ -192,7 +192,7 @@ export function DirectoryPickerModal({
             {data?.current_path && (
               <button
                 onClick={() => onSelect(data.current_path)}
-                className="rounded-lg bg-gradient-to-r from-violet-600 to-sky-600 px-4 py-1.5 text-xs font-semibold text-white hover:opacity-95"
+                className="btn-3d rounded-lg bg-gradient-to-r from-violet-600 to-sky-600 px-4 py-1.5 text-xs font-semibold text-white hover:opacity-95"
               >
                 Scan Current Folder
               </button>

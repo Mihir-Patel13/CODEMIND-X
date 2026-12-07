@@ -31,6 +31,7 @@ import type {
   ScanOverviewResponse,
   ScanSummary,
 } from './types/api'
+import { Tilt3D } from './components/Tilt3D'
 import { DirectoryPickerModal } from './components/DirectoryPickerModal'
 import { CodeViewerModal } from './components/CodeViewerModal'
 import { OverviewTab } from './components/OverviewTab'
@@ -340,7 +341,17 @@ export function App() {
   ]
 
   return (
-    <div className="min-h-screen bg-[#08090f] text-slate-100 flex flex-col">
+    <div className="relative min-h-screen bg-[#08090f] text-slate-100 flex flex-col overflow-x-hidden">
+      {/* Ambient 3D Space Grid & Floating Depth Orbs */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        <div className="absolute -top-32 left-1/4 h-96 w-96 rounded-full bg-violet-600/10 blur-3xl orb-3d" />
+        <div
+          className="absolute top-1/3 -right-24 h-80 w-80 rounded-full bg-sky-500/10 blur-3xl orb-3d"
+          style={{ animationDelay: '-5s' }}
+        />
+        <div className="absolute inset-x-0 top-0 h-[420px] bg-grid-3d opacity-70" />
+      </div>
+
       {/* Hidden file inputs for remote folder/ZIP uploads */}
       <input
         ref={zipInputRef}
@@ -362,7 +373,7 @@ export function App() {
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
           {/* Brand */}
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-sky-500 shadow-lg shadow-violet-600/25">
+            <div className="brand-cube-3d flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-sky-500 shadow-lg shadow-violet-600/25">
               <BrainCircuit className="h-5 w-5 text-white" />
             </div>
             <div>
@@ -463,7 +474,7 @@ export function App() {
                   type="button"
                   disabled={scanning}
                   onClick={openFolderPicker}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/20 disabled:opacity-50"
+                  className="btn-3d flex flex-1 items-center justify-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/20 disabled:opacity-50"
                 >
                   {scanning ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -476,7 +487,7 @@ export function App() {
                   type="button"
                   disabled={scanning}
                   onClick={openZipPicker}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-sky-500/40 bg-sky-500/10 px-3 py-2 text-xs font-semibold text-sky-200 hover:bg-sky-500/20 disabled:opacity-50"
+                  className="btn-3d flex flex-1 items-center justify-center gap-2 rounded-lg border border-sky-500/40 bg-sky-500/10 px-3 py-2 text-xs font-semibold text-sky-200 hover:bg-sky-500/20 disabled:opacity-50"
                 >
                   <FileArchive className="h-3.5 w-3.5" />
                   Upload .ZIP Archive
@@ -505,7 +516,7 @@ export function App() {
                 <button
                   type="submit"
                   disabled={scanning || !githubUrl.trim()}
-                  className="flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-sky-600 to-violet-600 px-3.5 py-2 text-xs font-semibold text-white shadow-lg shadow-sky-600/20 disabled:opacity-50 hover:opacity-95 shrink-0"
+                  className="btn-3d flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-sky-600 to-violet-600 px-3.5 py-2 text-xs font-semibold text-white shadow-lg shadow-sky-600/20 disabled:opacity-50 hover:opacity-95 shrink-0"
                 >
                   {scanning ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -519,7 +530,7 @@ export function App() {
                   disabled={scanning}
                   onClick={openFolderPicker}
                   title="Pick any folder directly from your computer"
-                  className="flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-2 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/25 disabled:opacity-50 shrink-0"
+                  className="btn-3d flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-2 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/25 disabled:opacity-50 shrink-0"
                 >
                   {scanning ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -578,9 +589,9 @@ export function App() {
                   <button
                     key={item.key}
                     onClick={() => setActiveTab(item.key)}
-                    className={`flex items-center gap-2 border-b-2 px-4 py-2.5 text-xs font-medium whitespace-nowrap transition ${
+                    className={`btn-3d flex items-center gap-2 border-b-2 px-4 py-2.5 text-xs font-medium whitespace-nowrap transition ${
                       isActive
-                        ? 'border-violet-400 text-white bg-violet-500/5'
+                        ? 'border-violet-400 text-white bg-violet-500/10'
                         : 'border-transparent text-slate-400 hover:text-slate-200'
                     }`}
                   >
@@ -613,7 +624,7 @@ export function App() {
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 sm:px-6 py-6">
+      <main className="relative z-10 mx-auto w-full max-w-[1440px] flex-1 px-4 sm:px-6 py-6">
         {authBlocked && (
           <div className="mx-auto max-w-md mt-10 rounded-2xl border border-violet-500/35 bg-[#10121c] p-6 space-y-4">
             <div className="flex items-center gap-2.5 text-sm font-semibold text-white">
@@ -655,60 +666,66 @@ export function App() {
         )}
 
         {!authBlocked && !activeScan ? (
-          <div className="mx-auto max-w-2xl mt-12 rounded-2xl border border-[#1f2336] bg-[#10121c] p-8 text-center shadow-2xl">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600/30 to-sky-500/30 border border-violet-500/30">
-              <BrainCircuit className="h-7 w-7 text-sky-400" />
-            </div>
-            <h2 className="text-lg font-bold text-white">
-              Analyze Any GitHub Repository or Uploaded Project
-            </h2>
-            <p className="mt-2 text-xs leading-relaxed text-slate-400">
-              Scan any public <strong className="text-sky-300">GitHub repository</strong> or upload a project <strong className="text-emerald-300">folder / .ZIP</strong> straight from your browser. CodeMind X performs non-executing AST parsing, Radon complexity, NetworkX dependency graphing, red-line heuristic fixes, and grounded Q&amp;A.
-            </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
-              {!isPublic && (
+          <div className="mx-auto max-w-2xl mt-12">
+            <Tilt3D intensity={5} className="rounded-2xl border border-[#1f2336] bg-[#10121c]/90 p-8 text-center shadow-2xl panel-3d">
+              <div className="relative mx-auto mb-5 flex h-20 w-20 items-center justify-center preserve-3d">
+                <div className="hero-orbit-ring absolute inset-0 rounded-full border border-sky-400/40 shadow-[0_0_18px_rgba(56,189,248,0.25)]" />
+                <div className="hero-orbit-ring-reverse absolute inset-1 rounded-full border border-violet-400/40" />
+                <div className="brand-cube-3d flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600/40 to-sky-500/40 border border-violet-500/40">
+                  <BrainCircuit className="h-7 w-7 text-sky-300" />
+                </div>
+              </div>
+              <h2 className="text-lg font-bold text-white">
+                Analyze Any GitHub Repository or Uploaded Project
+              </h2>
+              <p className="mt-2 text-xs leading-relaxed text-slate-400">
+                Scan any public <strong className="text-sky-300">GitHub repository</strong> or upload a project <strong className="text-emerald-300">folder / .ZIP</strong> straight from your browser. CodeMind X performs non-executing AST parsing, Radon complexity, NetworkX dependency graphing, red-line heuristic fixes, and grounded Q&amp;A.
+              </p>
+              <div className="mt-6 flex flex-wrap justify-center gap-3">
+                {!isPublic && (
+                  <button
+                    onClick={() => void handleQuickSelfScan()}
+                    disabled={scanning}
+                    className="btn-3d flex items-center gap-2 rounded-lg bg-gradient-to-r from-violet-600 to-sky-600 px-4 py-2 text-xs font-semibold text-white hover:opacity-95"
+                  >
+                    <Sparkles className="h-3.5 w-3.5" />
+                    Scan CodeMind X Backend (Demo)
+                  </button>
+                )}
                 <button
-                  onClick={() => void handleQuickSelfScan()}
+                  onClick={() => {
+                    setSourceMode('github')
+                    void runGitHubScan('https://github.com/pallets/click')
+                  }}
                   disabled={scanning}
-                  className="flex items-center gap-2 rounded-lg bg-gradient-to-r from-violet-600 to-sky-600 px-4 py-2 text-xs font-semibold text-white hover:opacity-95"
+                  className="btn-3d flex items-center gap-1.5 rounded-lg border border-sky-500/30 bg-sky-500/10 px-4 py-2 text-xs font-medium text-sky-300 hover:bg-sky-500/20"
                 >
-                  <Sparkles className="h-3.5 w-3.5" />
-                  Scan CodeMind X Backend (Demo)
+                  <Github className="h-3.5 w-3.5" />
+                  Try GitHub Demo (pallets/click)
                 </button>
-              )}
-              <button
-                onClick={() => {
-                  setSourceMode('github')
-                  void runGitHubScan('https://github.com/pallets/click')
-                }}
-                disabled={scanning}
-                className="flex items-center gap-1.5 rounded-lg border border-sky-500/30 bg-sky-500/10 px-4 py-2 text-xs font-medium text-sky-300 hover:bg-sky-500/20"
-              >
-                <Github className="h-3.5 w-3.5" />
-                Try GitHub Demo (pallets/click)
-              </button>
-              <button
-                onClick={openFolderPicker}
-                disabled={scanning}
-                className="flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-xs font-medium text-emerald-200 hover:bg-emerald-500/20"
-              >
-                <FolderUp className="h-3.5 w-3.5" />
-                Upload Local Folder
-              </button>
-              <button
-                onClick={openZipPicker}
-                disabled={scanning}
-                className="flex items-center gap-1.5 rounded-lg border border-[#2a2f47] bg-[#161927] px-4 py-2 text-xs font-medium text-slate-200 hover:bg-[#1d2133]"
-              >
-                <FileArchive className="h-3.5 w-3.5" />
-                Upload .ZIP
-              </button>
-            </div>
+                <button
+                  onClick={openFolderPicker}
+                  disabled={scanning}
+                  className="btn-3d flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-xs font-medium text-emerald-200 hover:bg-emerald-500/20"
+                >
+                  <FolderUp className="h-3.5 w-3.5" />
+                  Upload Local Folder
+                </button>
+                <button
+                  onClick={openZipPicker}
+                  disabled={scanning}
+                  className="btn-3d flex items-center gap-1.5 rounded-lg border border-[#2a2f47] bg-[#161927] px-4 py-2 text-xs font-medium text-slate-200 hover:bg-[#1d2133]"
+                >
+                  <FileArchive className="h-3.5 w-3.5" />
+                  Upload .ZIP
+                </button>
+              </div>
+            </Tilt3D>
           </div>
         ) : (
           !authBlocked &&
           activeScan && (
-            <>
+            <div key={`${activeScan.id}-${activeTab}`} className="animate-tab-3d perspective-1400">
               {activeTab === 'overview' && (
                 <OverviewTab
                   overview={activeScan}
@@ -737,7 +754,7 @@ export function App() {
                   onOpenFile={openFileModal}
                 />
               )}
-            </>
+            </div>
           )
         )}
       </main>

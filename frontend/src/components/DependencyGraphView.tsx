@@ -170,7 +170,7 @@ export function DependencyGraphView({ scanId, onOpenFile }: DependencyGraphViewP
   return (
     <div className="space-y-4">
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#1f2336] bg-[#10121c] px-4 py-3">
+      <div className="animate-card-3d panel-3d flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#1f2336] bg-[#10121c] px-4 py-3">
         <div className="flex items-center gap-3">
           <GitFork className="h-4 w-4 text-sky-400" />
           <span className="text-xs font-semibold text-slate-200">
@@ -209,7 +209,10 @@ export function DependencyGraphView({ scanId, onOpenFile }: DependencyGraphViewP
 
       {/* Main Split */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-9 h-[68vh] rounded-xl border border-[#1f2336] bg-[#08090f] overflow-hidden relative">
+        <div
+          className="lg:col-span-9 animate-card-3d panel-3d h-[68vh] rounded-xl border border-[#1f2336] bg-[#08090f] overflow-hidden relative"
+          style={{ animationDelay: '70ms' }}
+        >
           {loading ? (
             <div className="flex h-full items-center justify-center gap-2 text-xs text-slate-400">
               <RefreshCw className="h-4 w-4 animate-spin text-violet-400" />
@@ -235,7 +238,10 @@ export function DependencyGraphView({ scanId, onOpenFile }: DependencyGraphViewP
         </div>
 
         {/* Node & Coupling Inspector */}
-        <div className="lg:col-span-3 h-[68vh] overflow-y-auto rounded-xl border border-[#1f2336] bg-[#10121c] p-4 space-y-4">
+        <div
+          className="lg:col-span-3 animate-card-3d panel-3d h-[68vh] overflow-y-auto rounded-xl border border-[#1f2336] bg-[#10121c] p-4 space-y-4"
+          style={{ animationDelay: '140ms' }}
+        >
           {selectedNode ? (
             <>
               <div>
@@ -248,7 +254,7 @@ export function DependencyGraphView({ scanId, onOpenFile }: DependencyGraphViewP
                 {selectedNode.file_id && (
                   <button
                     onClick={() => onOpenFile(selectedNode.file_id!)}
-                    className="mt-2 rounded-md border border-sky-500/30 bg-sky-500/10 px-2.5 py-1 text-[11px] text-sky-300 hover:bg-sky-500/20"
+                    className="btn-3d mt-2 rounded-md border border-sky-500/30 bg-sky-500/10 px-2.5 py-1 text-[11px] text-sky-300 hover:bg-sky-500/20"
                   >
                     Inspect Source →
                   </button>
@@ -314,7 +320,7 @@ export function DependencyGraphView({ scanId, onOpenFile }: DependencyGraphViewP
                       <button
                         key={m}
                         onClick={() => setSelectedNodeId(m)}
-                        className="w-full text-left rounded-lg border border-[#1f2336] bg-[#0b0d16] px-2.5 py-1.5 font-mono text-[11px] text-slate-200 hover:border-violet-500/40 truncate"
+                        className="row-3d w-full text-left rounded-lg border border-[#1f2336] bg-[#0b0d16] px-2.5 py-1.5 font-mono text-[11px] text-slate-200 hover:border-violet-500/40 truncate"
                       >
                         {m}
                       </button>

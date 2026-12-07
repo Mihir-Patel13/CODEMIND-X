@@ -54,7 +54,7 @@ export function ExplorerTab({ scanId, onOpenModalCode }: ExplorerTabProps) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
       {/* Left: File Explorer List */}
-      <div className="lg:col-span-5 rounded-xl border border-[#1f2336] bg-[#10121c] flex flex-col h-[74vh]">
+      <div className="lg:col-span-5 animate-card-3d panel-3d rounded-xl border border-[#1f2336] bg-[#10121c] flex flex-col h-[74vh]">
         <div className="border-b border-[#1f2336] p-3.5 space-y-2.5">
           <div className="flex items-center gap-2 rounded-lg border border-[#23283d] bg-[#08090f] px-3 py-1.5">
             <Search className="h-4 w-4 text-slate-400" />
@@ -95,7 +95,7 @@ export function ExplorerTab({ scanId, onOpenModalCode }: ExplorerTabProps) {
                 <button
                   key={f.id}
                   onClick={() => setSelectedFileId(f.id)}
-                  className={`w-full text-left px-3.5 py-2.5 transition ${
+                  className={`row-3d w-full text-left px-3.5 py-2.5 transition ${
                     active ? 'bg-violet-500/15 border-l-2 border-violet-400' : 'hover:bg-[#151828]'
                   }`}
                 >
@@ -128,7 +128,10 @@ export function ExplorerTab({ scanId, onOpenModalCode }: ExplorerTabProps) {
       </div>
 
       {/* Right: AST & Structure Inspector */}
-      <div className="lg:col-span-7 rounded-xl border border-[#1f2336] bg-[#10121c] flex flex-col h-[74vh] overflow-hidden">
+      <div
+        className="lg:col-span-7 animate-card-3d panel-3d rounded-xl border border-[#1f2336] bg-[#10121c] flex flex-col h-[74vh] overflow-hidden"
+        style={{ animationDelay: '90ms' }}
+      >
         {loadingDetail || !detail ? (
           <div className="flex flex-1 items-center justify-center text-xs text-slate-400">
             {loadingDetail ? 'Loading module intelligence...' : 'Select a file to inspect.'}
@@ -148,7 +151,7 @@ export function ExplorerTab({ scanId, onOpenModalCode }: ExplorerTabProps) {
               </div>
               <button
                 onClick={() => onOpenModalCode(detail.id)}
-                className="rounded-lg border border-sky-500/40 bg-sky-500/10 px-3 py-1.5 text-xs font-medium text-sky-300 hover:bg-sky-500/20 shrink-0"
+                className="btn-3d rounded-lg border border-sky-500/40 bg-sky-500/10 px-3 py-1.5 text-xs font-medium text-sky-300 hover:bg-sky-500/20 shrink-0"
               >
                 Open Full Source
               </button>
@@ -167,7 +170,7 @@ export function ExplorerTab({ scanId, onOpenModalCode }: ExplorerTabProps) {
                     {detail.imports.map((imp, idx) => (
                       <span
                         key={idx}
-                        className="rounded-md border border-[#23283d] bg-[#08090f] px-2 py-1 font-mono text-[11px] text-sky-300"
+                        className="btn-3d rounded-md border border-[#23283d] bg-[#08090f] px-2 py-1 font-mono text-[11px] text-sky-300"
                       >
                         {imp}
                       </span>
@@ -189,7 +192,7 @@ export function ExplorerTab({ scanId, onOpenModalCode }: ExplorerTabProps) {
                       <div
                         key={sym.id}
                         onClick={() => onOpenModalCode(detail.id, sym.start_line, sym.end_line)}
-                        className="cursor-pointer rounded-lg border border-[#1f2336] bg-[#0b0d16] p-3 hover:border-violet-500/40 transition"
+                        className="row-3d cursor-pointer rounded-lg border border-[#1f2336] bg-[#0b0d16] p-3 hover:border-violet-500/40 transition"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2 min-w-0">

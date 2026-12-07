@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import { api } from '../lib/api'
 import type { AskQuestionResponse, FileOverview, LlmMode } from '../types/api'
+import { Tilt3D } from './Tilt3D'
 
 interface AnalystTabProps {
   scanId: string
@@ -136,7 +137,7 @@ export function AnalystTab({ scanId, llmMode, files, onOpenFile }: AnalystTabPro
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
       {/* Left: Prompt + Answers */}
       <div className="lg:col-span-8 space-y-4">
-        <div className="rounded-xl border border-[#1f2336] bg-[#10121c] p-4 space-y-3">
+        <div className="animate-card-3d panel-3d rounded-xl border border-[#1f2336] bg-[#10121c] p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <Bot className="h-4 w-4 text-violet-400" />
@@ -179,7 +180,7 @@ export function AnalystTab({ scanId, llmMode, files, onOpenFile }: AnalystTabPro
             <button
               type="submit"
               disabled={asking || !question.trim()}
-              className="flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-violet-600 to-sky-600 px-4 py-2 text-xs font-semibold text-white disabled:opacity-50 hover:opacity-95"
+              className="btn-3d flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-violet-600 to-sky-600 px-4 py-2 text-xs font-semibold text-white disabled:opacity-50 hover:opacity-95"
             >
               <Send className="h-3.5 w-3.5" />
               {asking ? 'Analyzing...' : 'Analyze'}
@@ -195,7 +196,7 @@ export function AnalystTab({ scanId, llmMode, files, onOpenFile }: AnalystTabPro
                   key={cap.label}
                   disabled={asking}
                   onClick={() => void handleAsk(cap.prompt)}
-                  className="flex items-center gap-1.5 rounded-md border border-[#23283d] bg-[#0b0d16] px-2.5 py-1 text-[11px] text-slate-300 hover:border-violet-500/50 hover:text-white transition"
+                  className="btn-3d flex items-center gap-1.5 rounded-md border border-[#23283d] bg-[#0b0d16] px-2.5 py-1 text-[11px] text-slate-300 hover:border-violet-500/50 hover:text-white transition"
                 >
                   <Icon className="h-3 w-3 text-sky-400" />
                   {cap.label}
@@ -218,10 +219,12 @@ export function AnalystTab({ scanId, llmMode, files, onOpenFile }: AnalystTabPro
               Click any capability pill above or ask about a module, function, blast radius, or refactoring plan. Every answer is verified against scanned source lines.
             </div>
           ) : (
-            history.map((item) => (
-              <div
+            history.map((item, idx) => (
+              <Tilt3D
                 key={item.id}
-                className="rounded-xl border border-[#1f2336] bg-[#10121c] p-5 space-y-4"
+                intensity={2.5}
+                staggerMs={idx * 55}
+                className="rounded-xl border border-[#1f2336] bg-[#10121c] p-5 space-y-4 panel-3d"
               >
                 <div className="flex items-start justify-between gap-3 border-b border-[#1a1e30] pb-3">
                   <div className="text-sm font-semibold text-slate-100">{item.question}</div>
@@ -265,7 +268,7 @@ export function AnalystTab({ scanId, llmMode, files, onOpenFile }: AnalystTabPro
                             key={idx}
                             disabled={!fid}
                             onClick={() => fid && onOpenFile(fid, cit.start_line, cit.end_line)}
-                            className="rounded-md border border-violet-500/35 bg-violet-500/10 px-2.5 py-1 font-mono text-[11px] text-violet-200 hover:bg-violet-500/20 transition"
+                            className="btn-3d rounded-md border border-violet-500/35 bg-violet-500/10 px-2.5 py-1 font-mono text-[11px] text-violet-200 hover:bg-violet-500/20 transition"
                           >
                             {cit.file_path}:{cit.start_line}–{cit.end_line}
                             {cit.symbol_name ? ` (${cit.symbol_name})` : ''}
@@ -288,7 +291,7 @@ export function AnalystTab({ scanId, llmMode, files, onOpenFile }: AnalystTabPro
                           key={fu}
                           disabled={asking}
                           onClick={() => void handleAsk(fu)}
-                          className="rounded-full border border-sky-500/25 bg-sky-500/5 px-3 py-1 text-[11px] text-sky-300 hover:bg-sky-500/15 transition"
+                          className="btn-3d rounded-full border border-sky-500/25 bg-sky-500/5 px-3 py-1 text-[11px] text-sky-300 hover:bg-sky-500/15 transition"
                         >
                           {fu}
                         </button>
@@ -321,7 +324,7 @@ export function AnalystTab({ scanId, llmMode, files, onOpenFile }: AnalystTabPro
                     </div>
                   </details>
                 )}
-              </div>
+              </Tilt3D>
             ))
           )}
         </div>
@@ -329,7 +332,7 @@ export function AnalystTab({ scanId, llmMode, files, onOpenFile }: AnalystTabPro
 
       {/* Right: Symbol Quick-Inspect & Grounding Guarantees */}
       <div className="lg:col-span-4 space-y-4">
-        <div className="rounded-xl border border-[#1f2336] bg-[#10121c] p-4 space-y-3">
+        <div className="animate-card-3d panel-3d rounded-xl border border-[#1f2336] bg-[#10121c] p-4 space-y-3" style={{ animationDelay: '90ms' }}>
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-violet-300">
             <Sparkles className="h-4 w-4" />
             Ask About Specific Modules
@@ -344,7 +347,7 @@ export function AnalystTab({ scanId, llmMode, files, onOpenFile }: AnalystTabPro
                     `Explain ${f.relative_path}, its symbols, dependencies, and what breaks if it changes.`,
                   )
                 }
-                className="w-full flex items-center justify-between rounded-lg border border-[#1f2336] bg-[#0b0d16] px-3 py-2 text-left text-[11px] hover:border-sky-500/40 transition"
+                className="row-3d w-full flex items-center justify-between rounded-lg border border-[#1f2336] bg-[#0b0d16] px-3 py-2 text-left text-[11px] hover:border-sky-500/40 transition"
               >
                 <span className="font-mono text-sky-300 truncate">{f.relative_path}</span>
                 <span className="text-slate-500 ml-2 shrink-0">Risk {f.risk_score}</span>
@@ -353,7 +356,7 @@ export function AnalystTab({ scanId, llmMode, files, onOpenFile }: AnalystTabPro
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#1f2336] bg-[#10121c] p-4 space-y-2 text-xs text-slate-400">
+        <div className="animate-card-3d panel-3d rounded-xl border border-[#1f2336] bg-[#10121c] p-4 space-y-2 text-xs text-slate-400" style={{ animationDelay: '160ms' }}>
           <div className="flex items-center gap-2 font-semibold text-slate-200">
             <Cpu className="h-4 w-4 text-sky-400" />
             Analyst Engine Capabilities

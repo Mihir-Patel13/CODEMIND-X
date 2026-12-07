@@ -142,8 +142,8 @@ export function CodeViewerModal({
   if (!file && !loading) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-      <div className="flex h-[88vh] w-full max-w-7xl flex-col rounded-xl border border-[#24283d] bg-[#0b0d16] shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 perspective-1400">
+      <div className="animate-modal-3d panel-3d flex h-[88vh] w-full max-w-7xl flex-col rounded-xl border border-[#24283d] bg-[#0b0d16] shadow-2xl overflow-hidden">
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1f2336] bg-[#10121c] px-5 py-3.5">
           <div className="flex items-center gap-3 min-w-0">
@@ -180,7 +180,7 @@ export function CodeViewerModal({
             {activeFix && (
               <button
                 onClick={() => setPreviewFixedFile((p) => !p)}
-                className={`flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
+                className={`btn-3d flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
                   previewFixedFile
                     ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
                     : 'border-[#272c44] bg-[#141726] text-slate-300 hover:text-white'
@@ -246,7 +246,7 @@ export function CodeViewerModal({
                         <button
                           onClick={() => void handleGenerateFix(sf)}
                           disabled={fixingId === sf.id}
-                          className="flex items-center gap-1 rounded bg-gradient-to-r from-rose-600 to-violet-600 px-2.5 py-0.5 text-[11px] font-semibold text-white hover:opacity-95 shrink-0"
+                          className="btn-3d flex items-center gap-1 rounded bg-gradient-to-r from-rose-600 to-violet-600 px-2.5 py-0.5 text-[11px] font-semibold text-white hover:opacity-95 shrink-0"
                         >
                           {fixingId === sf.id ? (
                             <Loader2 className="h-3 w-3 animate-spin" />

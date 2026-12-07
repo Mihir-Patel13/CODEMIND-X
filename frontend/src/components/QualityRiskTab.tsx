@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { ShieldAlert, AlertTriangle, Info, Filter, Wand2 } from 'lucide-react'
 import { api } from '../lib/api'
 import type { FileOverview, FindingSummary } from '../types/api'
+import { Tilt3D } from './Tilt3D'
 
 interface QualityRiskTabProps {
   scanId: string
@@ -27,7 +28,7 @@ export function QualityRiskTab({ scanId, files, onOpenFile }: QualityRiskTabProp
   return (
     <div className="space-y-6">
       {/* Heuristic Risk Leaderboard with Explainable Breakdown */}
-      <div className="rounded-xl border border-[#1f2336] bg-[#10121c] p-5">
+      <div className="animate-card-3d panel-3d rounded-xl border border-[#1f2336] bg-[#10121c] p-5">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
             <div className="flex items-center gap-2">
@@ -46,10 +47,12 @@ export function QualityRiskTab({ scanId, files, onOpenFile }: QualityRiskTabProp
         </div>
 
         <div className="space-y-3">
-          {files.slice(0, 12).map((f) => (
-            <div
+          {files.slice(0, 12).map((f, idx) => (
+            <Tilt3D
               key={f.id}
-              className="rounded-xl border border-[#1f2336] bg-[#0b0d16] p-4 hover:border-violet-500/35 transition"
+              intensity={3}
+              staggerMs={idx * 45}
+              className="rounded-xl border border-[#1f2336] bg-[#0b0d16] p-4 panel-3d"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <button
@@ -76,7 +79,7 @@ export function QualityRiskTab({ scanId, files, onOpenFile }: QualityRiskTabProp
                   {f.finding_count > 0 && (
                     <button
                       onClick={() => onOpenFile(f.id)}
-                      className="flex items-center gap-1 rounded-md border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-[11px] font-semibold text-rose-200 hover:bg-rose-500/25"
+                      className="btn-3d flex items-center gap-1 rounded-md border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-[11px] font-semibold text-rose-200 hover:bg-rose-500/25"
                     >
                       <Wand2 className="h-3 w-3" />
                       Red Lines ({f.finding_count}) &amp; Fix
@@ -115,13 +118,13 @@ export function QualityRiskTab({ scanId, files, onOpenFile }: QualityRiskTabProp
                   </span>
                 ))}
               </div>
-            </div>
+            </Tilt3D>
           ))}
         </div>
       </div>
 
       {/* Findings Table */}
-      <div className="rounded-xl border border-[#1f2336] bg-[#10121c] p-5">
+      <div className="animate-card-3d panel-3d rounded-xl border border-[#1f2336] bg-[#10121c] p-5" style={{ animationDelay: '160ms' }}>
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-2">
             <AlertTriangle className="h-4 w-4 text-amber-400" />
@@ -167,7 +170,7 @@ export function QualityRiskTab({ scanId, files, onOpenFile }: QualityRiskTabProp
               return (
                 <div
                   key={fnd.id}
-                  className="rounded-lg border border-[#1f2336] bg-[#0b0d16] p-3.5 text-xs"
+                  className="row-3d rounded-lg border border-[#1f2336] bg-[#0b0d16] p-3.5 text-xs"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
@@ -198,7 +201,7 @@ export function QualityRiskTab({ scanId, files, onOpenFile }: QualityRiskTabProp
                         </button>
                         <button
                           onClick={() => onOpenFile(fid, fnd.start_line, fnd.end_line)}
-                          className="flex items-center gap-1 rounded bg-rose-500/20 border border-rose-500/40 px-2 py-0.5 text-[10px] font-semibold text-rose-200 hover:bg-rose-500/30"
+                          className="btn-3d flex items-center gap-1 rounded bg-rose-500/20 border border-rose-500/40 px-2 py-0.5 text-[10px] font-semibold text-rose-200 hover:bg-rose-500/30"
                         >
                           <Wand2 className="h-3 w-3" />
                           View Red Line &amp; Fix

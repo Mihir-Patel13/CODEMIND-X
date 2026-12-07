@@ -19,6 +19,7 @@ import {
   Info,
 } from 'lucide-react'
 import type { FileOverview, ScanOverviewResponse } from '../types/api'
+import { Tilt3D } from './Tilt3D'
 
 interface OverviewTabProps {
   overview: ScanOverviewResponse
@@ -80,7 +81,7 @@ export function OverviewTab({ overview, onOpenFile, onNavigateTab }: OverviewTab
   return (
     <div className="space-y-6">
       {/* Truthfulness Disclaimer Banner */}
-      <div className="flex items-start gap-3 rounded-xl border border-violet-500/25 bg-violet-500/5 px-4 py-3 text-xs text-slate-300">
+      <div className="animate-card-3d panel-3d flex items-start gap-3 rounded-xl border border-violet-500/25 bg-violet-500/5 px-4 py-3 text-xs text-slate-300">
         <Info className="h-4 w-4 text-violet-400 shrink-0 mt-0.5" />
         <div className="space-y-1">
           {overview.disclaimers.map((d) => (
@@ -91,12 +92,14 @@ export function OverviewTab({ overview, onOpenFile, onNavigateTab }: OverviewTab
 
       {/* KPI Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        {kpis.map((kpi) => {
+        {kpis.map((kpi, idx) => {
           const Icon = kpi.icon
           return (
-            <div
+            <Tilt3D
               key={kpi.label}
-              className="rounded-xl border border-[#1f2336] bg-[#10121c] p-4 shadow-lg shadow-black/20"
+              intensity={9}
+              staggerMs={idx * 70}
+              className="rounded-xl border border-[#1f2336] bg-[#10121c] p-4 panel-3d"
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium text-slate-400">{kpi.label}</span>
@@ -106,14 +109,17 @@ export function OverviewTab({ overview, onOpenFile, onNavigateTab }: OverviewTab
                 {kpi.value}
               </div>
               <div className="mt-1 text-[11px] text-slate-500">{kpi.sub}</div>
-            </div>
+            </Tilt3D>
           )
         })}
       </div>
 
       {/* Circular Dependencies Alert */}
       {overview.circular_dependencies.length > 0 && (
-        <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4">
+        <div
+          className="animate-card-3d panel-3d rounded-xl border border-amber-500/30 bg-amber-500/10 p-4"
+          style={{ animationDelay: '220ms' }}
+        >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-sm font-semibold text-amber-300">
               <GitBranch className="h-4 w-4" />
@@ -121,7 +127,7 @@ export function OverviewTab({ overview, onOpenFile, onNavigateTab }: OverviewTab
             </div>
             <button
               onClick={() => onNavigateTab('graph')}
-              className="text-xs font-medium text-sky-300 hover:text-sky-200 underline"
+              className="btn-3d text-xs font-medium text-sky-300 hover:text-sky-200 underline"
             >
               Inspect in Dependency Graph →
             </button>
@@ -142,7 +148,12 @@ export function OverviewTab({ overview, onOpenFile, onNavigateTab }: OverviewTab
       {/* Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Complexity Distribution */}
-        <div className="lg:col-span-7 rounded-xl border border-[#1f2336] bg-[#10121c] p-5">
+        <div className="lg:col-span-7">
+          <Tilt3D
+            intensity={4}
+            staggerMs={160}
+            className="h-full rounded-xl border border-[#1f2336] bg-[#10121c] p-5 panel-3d"
+          >
           <div className="mb-4 flex items-center justify-between">
             <div>
               <h3 className="text-sm font-semibold text-slate-100">Cyclomatic Complexity Distribution</h3>
@@ -170,10 +181,16 @@ export function OverviewTab({ overview, onOpenFile, onNavigateTab }: OverviewTab
               </BarChart>
             </ResponsiveContainer>
           </div>
+          </Tilt3D>
         </div>
 
         {/* Language & File Stats */}
-        <div className="lg:col-span-5 rounded-xl border border-[#1f2336] bg-[#10121c] p-5">
+        <div className="lg:col-span-5">
+          <Tilt3D
+            intensity={4}
+            staggerMs={230}
+            className="h-full rounded-xl border border-[#1f2336] bg-[#10121c] p-5 panel-3d"
+          >
           <div className="mb-3">
             <h3 className="text-sm font-semibold text-slate-100">Language & File Distribution</h3>
             <p className="text-xs text-slate-400">Detected extensions across {overview.total_files_seen} files</p>
@@ -223,11 +240,12 @@ export function OverviewTab({ overview, onOpenFile, onNavigateTab }: OverviewTab
               ))}
             </div>
           </div>
+          </Tilt3D>
         </div>
       </div>
 
       {/* Top Heuristic Risk Leaderboard */}
-      <div className="rounded-xl border border-[#1f2336] bg-[#10121c] p-5">
+      <div className="animate-card-3d panel-3d rounded-xl border border-[#1f2336] bg-[#10121c] p-5" style={{ animationDelay: '280ms' }}>
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <ShieldAlert className="h-4 w-4 text-violet-400" />
@@ -237,7 +255,7 @@ export function OverviewTab({ overview, onOpenFile, onNavigateTab }: OverviewTab
           </div>
           <button
             onClick={() => onNavigateTab('quality')}
-            className="text-xs font-medium text-sky-400 hover:text-sky-300"
+            className="btn-3d text-xs font-medium text-sky-400 hover:text-sky-300"
           >
             View full breakdown →
           </button>
@@ -257,7 +275,7 @@ export function OverviewTab({ overview, onOpenFile, onNavigateTab }: OverviewTab
             </thead>
             <tbody className="divide-y divide-[#171a29]">
               {overview.top_risk_files.slice(0, 8).map((f) => (
-                <tr key={f.id} className="hover:bg-[#151828] transition">
+                <tr key={f.id} className="row-3d hover:bg-[#151828] transition">
                   <td className="py-2.5 pr-4">
                     <button
                       onClick={() => onOpenFile(f.id)}
