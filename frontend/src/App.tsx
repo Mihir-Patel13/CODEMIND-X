@@ -15,7 +15,9 @@ import {
   Lock,
   FolderUp,
   FileArchive,
+  Moon,
 } from 'lucide-react'
+import type { ThemeMode } from './types/theme'
 import { api, getStoredAccessKey, setStoredAccessKey } from './lib/api'
 import {
   buildFolderZipFromFileList,
@@ -113,6 +115,22 @@ export function App() {
   const [pickerOpen, setPickerOpen] = useState(false)
   const [accessKeyInput, setAccessKeyInput] = useState(getStoredAccessKey())
   const [authBlocked, setAuthBlocked] = useState(false)
+  const [theme, setTheme] = useState<ThemeMode>(() => {
+    try {
+      return localStorage.getItem('codemind_theme') === 'blue-black' ? 'blue-black' : 'black'
+    } catch {
+      return 'black'
+    }
+  })
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
+    try {
+      localStorage.setItem('codemind_theme', theme)
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [theme])
 
   const zipInputRef = useRef<HTMLInputElement | null>(null)
   const folderInputRef = useRef<HTMLInputElement | null>(null)
@@ -341,16 +359,24 @@ export function App() {
     { key: 'analyst', label: 'AI Analyst', icon: Bot },
   ]
 
+  const isBlueTheme = theme === 'blue-black'
+
   return (
-    <div className="relative min-h-screen bg-[#08090f] text-slate-100 flex flex-col overflow-x-hidden">
+    <div className="relative min-h-screen cm-surface-canvas text-zinc-100 flex flex-col overflow-x-hidden">
       {/* Real-Time 3D Neural Starfield + Geodesic Projection */}
-      <HoloField3D />
+      <HoloField3D theme={theme} />
 
       {/* Ambient 3D Space Grid & Floating Depth Orbs */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <div className="absolute -top-32 left-1/4 h-96 w-96 rounded-full bg-violet-600/15 blur-3xl orb-3d" />
         <div
-          className="absolute top-1/3 -right-24 h-80 w-80 rounded-full bg-sky-500/15 blur-3xl orb-3d"
+          className={`absolute -top-32 left-1/4 h-96 w-96 rounded-full blur-3xl orb-3d ${
+            isBlueTheme ? 'bg-blue-600/20' : 'bg-zinc-400/10'
+          }`}
+        />
+        <div
+          className={`absolute top-1/3 -right-24 h-80 w-80 rounded-full blur-3xl orb-3d ${
+            isBlueTheme ? 'bg-sky-500/18' : 'bg-zinc-600/12'
+          }`}
           style={{ animationDelay: '-5s' }}
         />
         <div className="absolute inset-x-0 top-0 h-[440px] bg-grid-3d opacity-80" />
@@ -373,21 +399,24 @@ export function App() {
       />
 
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#1f2336] bg-[#0b0d16]/95 backdrop-blur-md">
+      <header
+        className="sticky top-0 z-30 border-b cm-border backdrop-blur-md"
+        style={{ backgroundColor: 'var(--cm-header)' }}
+      >
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
           {/* Brand */}
           <div className="flex items-center gap-3">
-            <div className="brand-cube-3d relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600/80 to-sky-500/80 border border-sky-400/40 shadow-lg shadow-violet-600/35">
-              <HoloCore3D size={40} />
+            <div className="brand-cube-3d cm-surface-panel cm-accent-ring relative flex h-10 w-10 items-center justify-center rounded-xl border">
+              <HoloCore3D size={40} theme={theme} />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-base font-bold tracking-tight text-white">CodeMind X</h1>
-                <span className="rounded-md border border-violet-500/30 bg-violet-500/10 px-1.5 py-0.5 font-mono text-[10px] text-violet-300">
+                <span className="cm-accent-chip rounded-md border px-1.5 py-0.5 font-mono text-[10px]">
                   {isPublic ? 'CLOUD PUBLIC' : 'LOCAL + GITHUB'}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-zinc-400">
                 AST · Radon · NetworkX · Grounded Repository Intelligence
               </p>
             </div>
@@ -395,15 +424,15 @@ export function App() {
 
           {/* Unified Source Scanner Bar */}
           <div className="flex flex-1 min-w-0 flex-wrap items-center gap-2 max-w-full xl:max-w-3xl">
-            <div className="flex rounded-lg border border-[#24283d] bg-[#08090f] p-0.5 shrink-0">
+            <div className="cm-surface-canvas cm-border flex rounded-lg border p-0.5 shrink-0">
               {!isPublic && (
                 <button
                   type="button"
                   onClick={() => setSourceMode('local')}
                   className={`flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-medium transition ${
                     sourceMode === 'local'
-                      ? 'bg-violet-600/30 text-violet-200 border border-violet-500/40'
-                      : 'text-slate-400 hover:text-slate-200'
+                      ? 'cm-accent-chip border'
+                      : 'text-zinc-400 hover:text-zinc-200'
                   }`}
                 >
                   <FolderSearch className="h-3.5 w-3.5" />
@@ -415,8 +444,8 @@ export function App() {
                 onClick={() => setSourceMode('github')}
                 className={`flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-medium transition ${
                   sourceMode === 'github'
-                    ? 'bg-sky-600/30 text-sky-200 border border-sky-500/40'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'cm-accent-chip border'
+                    : 'text-zinc-400 hover:text-zinc-200'
                 }`}
               >
                 <Github className="h-3.5 w-3.5" />
@@ -427,8 +456,8 @@ export function App() {
                 onClick={() => setSourceMode('upload')}
                 className={`flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-medium transition ${
                   sourceMode === 'upload'
-                    ? 'bg-emerald-600/30 text-emerald-200 border border-emerald-500/40'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-500/40'
+                    : 'text-zinc-400 hover:text-zinc-200'
                 }`}
               >
                 <Upload className="h-3.5 w-3.5" />
@@ -444,17 +473,17 @@ export function App() {
                 }}
                 className="flex flex-1 items-center gap-2"
               >
-                <div className="flex flex-1 items-center gap-2 rounded-lg border border-[#24283d] bg-[#08090f] px-3 py-1.5 focus-within:border-violet-500">
+                <div className="cm-surface-canvas cm-border flex flex-1 items-center gap-2 rounded-lg border px-3 py-1.5 focus-within:border-zinc-400">
                   <input
                     value={directoryPath}
                     onChange={(e) => setDirectoryPath(e.target.value)}
                     placeholder="Paste any PC folder path (e.g. C:\projects\my-app)..."
-                    className="w-full bg-transparent font-mono text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none"
+                    className="w-full bg-transparent font-mono text-xs text-zinc-100 placeholder:text-zinc-500 focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => setPickerOpen(true)}
-                    className="rounded border border-[#2a2f47] bg-[#141726] px-2.5 py-0.5 text-[11px] text-slate-200 hover:border-sky-500/50 hover:text-white shrink-0"
+                    className="cm-surface-elevated cm-border rounded border px-2.5 py-0.5 text-[11px] text-zinc-200 hover:text-white shrink-0"
                   >
                     Browse PC
                   </button>
@@ -462,7 +491,7 @@ export function App() {
                 <button
                   type="submit"
                   disabled={scanning || !directoryPath.trim()}
-                  className="flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-violet-600 to-sky-600 px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-violet-600/20 disabled:opacity-50 hover:opacity-95 shrink-0"
+                  className="btn-3d cm-accent-btn flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold disabled:opacity-50 hover:opacity-95 shrink-0"
                 >
                   {scanning ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -491,7 +520,7 @@ export function App() {
                   type="button"
                   disabled={scanning}
                   onClick={openZipPicker}
-                  className="btn-3d flex flex-1 items-center justify-center gap-2 rounded-lg border border-sky-500/40 bg-sky-500/10 px-3 py-2 text-xs font-semibold text-sky-200 hover:bg-sky-500/20 disabled:opacity-50"
+                  className="btn-3d cm-accent-chip flex flex-1 items-center justify-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold disabled:opacity-50"
                 >
                   <FileArchive className="h-3.5 w-3.5" />
                   Upload .ZIP Archive
@@ -509,18 +538,18 @@ export function App() {
                   value={githubUrl}
                   onChange={(e) => setGithubUrl(e.target.value)}
                   placeholder="https://github.com/owner/repo or owner/repo"
-                  className="min-w-[170px] flex-1 rounded-lg border border-[#24283d] bg-[#08090f] px-3 py-1.5 font-mono text-xs text-slate-100 placeholder:text-slate-500 focus:border-sky-500 focus:outline-none"
+                  className="cm-surface-canvas cm-border min-w-[170px] flex-1 rounded-lg border px-3 py-1.5 font-mono text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-400 focus:outline-none"
                 />
                 <input
                   value={githubBranch}
                   onChange={(e) => setGithubBranch(e.target.value)}
                   placeholder="branch (opt)"
-                  className="w-24 shrink-0 rounded-lg border border-[#24283d] bg-[#08090f] px-2.5 py-1.5 font-mono text-xs text-slate-100 placeholder:text-slate-500 focus:border-sky-500 focus:outline-none"
+                  className="cm-surface-canvas cm-border w-24 shrink-0 rounded-lg border px-2.5 py-1.5 font-mono text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-400 focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={scanning || !githubUrl.trim()}
-                  className="btn-3d flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-sky-600 to-violet-600 px-3.5 py-2 text-xs font-semibold text-white shadow-lg shadow-sky-600/20 disabled:opacity-50 hover:opacity-95 shrink-0"
+                  className="btn-3d cm-accent-btn flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold disabled:opacity-50 hover:opacity-95 shrink-0"
                 >
                   {scanning ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -547,15 +576,15 @@ export function App() {
             )}
           </div>
 
-          {/* Status & History */}
-          <div className="flex items-center gap-3">
+          {/* Status, Theme Toggle & History */}
+          <div className="flex items-center gap-2.5">
             {scans.length > 0 && (
               <div className="flex items-center gap-1.5">
-                <History className="h-3.5 w-3.5 text-slate-400" />
+                <History className="h-3.5 w-3.5 text-zinc-400" />
                 <select
                   value={activeScan?.id ?? ''}
                   onChange={(e) => void loadScanData(e.target.value)}
-                  className="max-w-[200px] rounded-lg border border-[#24283d] bg-[#10121c] px-2.5 py-1.5 text-xs text-slate-200"
+                  className="cm-surface-card cm-border max-w-[180px] rounded-lg border px-2.5 py-1.5 text-xs text-zinc-200"
                 >
                   {scans.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -567,13 +596,33 @@ export function App() {
               </div>
             )}
 
-            <div className="hidden xl:flex items-center gap-1.5 rounded-full border border-[#23283d] bg-[#10121c] px-3 py-1 text-[11px]">
+            <button
+              type="button"
+              onClick={() => setTheme((prev) => (prev === 'black' ? 'blue-black' : 'black'))}
+              title="Switch between Pure Black and Blue/Black theme"
+              aria-label="Toggle Black / Blue-Black theme"
+              className="btn-3d cm-surface-panel cm-border flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] font-medium text-zinc-200 hover:text-white shrink-0"
+            >
+              <span className="flex items-center gap-1">
+                <span
+                  className={`h-2.5 w-2.5 rounded-full border ${
+                    isBlueTheme
+                      ? 'bg-sky-400 border-blue-200 shadow-[0_0_8px_rgba(56,189,248,0.9)]'
+                      : 'bg-zinc-950 border-zinc-400 shadow-[0_0_6px_rgba(255,255,255,0.4)]'
+                  }`}
+                />
+                <Moon className="h-3 w-3 cm-accent-text" />
+              </span>
+              <span>{isBlueTheme ? 'Blue / Black' : 'Black Mode'}</span>
+            </button>
+
+            <div className="hidden xl:flex items-center gap-1.5 rounded-full border cm-border cm-surface-card px-3 py-1 text-[11px]">
               <span
                 className={`h-2 w-2 rounded-full ${
                   health?.database_connected ? 'bg-emerald-400' : 'bg-rose-400'
                 }`}
               />
-              <span className="text-slate-300">
+              <span className="text-zinc-300">
                 {health?.llm_mode === 'offline_grounded'
                   ? 'Grounded Static Mode'
                   : `AI: ${health?.llm_mode ?? '...'}`}
@@ -584,7 +633,7 @@ export function App() {
 
         {/* Navigation Tabs + Active Repo Banner */}
         {activeScan && (
-          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 border-t border-[#171a29]">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 border-t cm-border">
             <div className="flex items-center gap-1 overflow-x-auto">
               {navItems.map((item) => {
                 const Icon = item.icon
@@ -595,32 +644,30 @@ export function App() {
                     onClick={() => setActiveTab(item.key)}
                     className={`btn-3d flex items-center gap-2 border-b-2 px-4 py-2.5 text-xs font-medium whitespace-nowrap transition ${
                       isActive
-                        ? 'border-violet-400 text-white bg-violet-500/10'
-                        : 'border-transparent text-slate-400 hover:text-slate-200'
+                        ? 'cm-tab-active'
+                        : 'border-transparent text-zinc-400 hover:text-zinc-200'
                     }`}
                   >
-                    <Icon className={`h-3.5 w-3.5 ${isActive ? 'text-sky-400' : ''}`} />
+                    <Icon className={`h-3.5 w-3.5 ${isActive ? 'cm-accent-text' : ''}`} />
                     {item.label}
                   </button>
                 )
               })}
             </div>
-            <div className="hidden md:flex items-center gap-2 text-[11px] font-mono text-slate-400 py-1">
+            <div className="hidden md:flex items-center gap-2 text-[11px] font-mono text-zinc-400 py-1">
               <span
-                className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
-                  activeScan.source_type === 'github'
-                    ? 'bg-sky-500/15 text-sky-300 border border-sky-500/30'
-                    : activeScan.source_type === 'upload'
-                      ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-                      : 'bg-violet-500/15 text-violet-300 border border-violet-500/30'
+                className={`rounded border px-1.5 py-0.5 text-[10px] font-semibold ${
+                  activeScan.source_type === 'upload'
+                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                    : 'cm-accent-chip'
                 }`}
               >
                 {activeScan.source_type.toUpperCase()}
               </span>
-              <span className="text-slate-200">{activeScan.repo_name}</span>
-              {activeScan.branch && <span className="text-slate-500">@{activeScan.branch}</span>}
+              <span className="text-zinc-200">{activeScan.repo_name}</span>
+              {activeScan.branch && <span className="text-zinc-500">@{activeScan.branch}</span>}
               {activeScan.commit_sha && (
-                <span className="text-slate-500">({activeScan.commit_sha.slice(0, 7)})</span>
+                <span className="text-zinc-500">({activeScan.commit_sha.slice(0, 7)})</span>
               )}
             </div>
           </div>
@@ -630,12 +677,12 @@ export function App() {
       {/* Main Content */}
       <main className="relative z-10 mx-auto w-full max-w-[1440px] flex-1 px-4 sm:px-6 py-6">
         {authBlocked && (
-          <div className="mx-auto max-w-md mt-10 rounded-2xl border border-violet-500/35 bg-[#10121c] p-6 space-y-4">
+          <div className="mx-auto max-w-md mt-10 rounded-2xl border cm-border cm-surface-card p-6 space-y-4 panel-3d">
             <div className="flex items-center gap-2.5 text-sm font-semibold text-white">
-              <Lock className="h-4 w-4 text-violet-400" />
+              <Lock className="h-4 w-4 cm-accent-text" />
               Workspace Access Key Required
             </div>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-zinc-400">
               This CodeMind X deployment is protected by an access key. Enter your key to unlock scanning and repository analysis.
             </p>
             <form
@@ -651,11 +698,11 @@ export function App() {
                 value={accessKeyInput}
                 onChange={(e) => setAccessKeyInput(e.target.value)}
                 placeholder="Enter X-CodeMind-Key..."
-                className="flex-1 rounded-lg border border-[#24283d] bg-[#08090f] px-3 py-2 text-xs text-white"
+                className="cm-surface-canvas cm-border flex-1 rounded-lg border px-3 py-2 text-xs text-white"
               />
               <button
                 type="submit"
-                className="rounded-lg bg-gradient-to-r from-violet-600 to-sky-600 px-4 py-2 text-xs font-semibold text-white"
+                className="btn-3d cm-accent-btn rounded-lg px-4 py-2 text-xs font-semibold"
               >
                 Unlock
               </button>
@@ -671,24 +718,24 @@ export function App() {
 
         {!authBlocked && !activeScan ? (
           <div className="mx-auto max-w-2xl mt-12">
-            <Tilt3D intensity={6} className="rounded-2xl border border-[#1f2336] bg-[#10121c]/90 p-8 text-center shadow-2xl panel-3d">
+            <Tilt3D intensity={6} className="cm-surface-card cm-border rounded-2xl border p-8 text-center shadow-2xl panel-3d">
               <div className="relative mx-auto mb-5 flex h-28 w-28 items-center justify-center preserve-3d">
-                <div className="hero-orbit-ring absolute inset-0 rounded-full border border-sky-400/45 shadow-[0_0_24px_rgba(56,189,248,0.35)]" />
-                <div className="hero-orbit-ring-reverse absolute inset-2 rounded-full border border-violet-400/45" />
-                <HoloCore3D size={104} />
+                <div className="hero-orbit-ring cm-accent-ring absolute inset-0 rounded-full border" />
+                <div className="hero-orbit-ring-reverse cm-accent-ring absolute inset-2 rounded-full border opacity-75" />
+                <HoloCore3D size={104} theme={theme} />
               </div>
               <h2 className="text-lg font-bold text-white">
                 Analyze Any GitHub Repository or Uploaded Project
               </h2>
-              <p className="mt-2 text-xs leading-relaxed text-slate-400">
-                Scan any public <strong className="text-sky-300">GitHub repository</strong> or upload a project <strong className="text-emerald-300">folder / .ZIP</strong> straight from your browser. CodeMind X performs non-executing AST parsing, Radon complexity, NetworkX dependency graphing, red-line heuristic fixes, and grounded Q&amp;A.
+              <p className="mt-2 text-xs leading-relaxed text-zinc-400">
+                Scan any public <strong className="cm-accent-text">GitHub repository</strong> or upload a project <strong className="text-emerald-300">folder / .ZIP</strong> straight from your browser. CodeMind X performs non-executing AST parsing, Radon complexity, NetworkX dependency graphing, red-line heuristic fixes, and grounded Q&amp;A.
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 {!isPublic && (
                   <button
                     onClick={() => void handleQuickSelfScan()}
                     disabled={scanning}
-                    className="btn-3d flex items-center gap-2 rounded-lg bg-gradient-to-r from-violet-600 to-sky-600 px-4 py-2 text-xs font-semibold text-white hover:opacity-95"
+                    className="btn-3d cm-accent-btn flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold hover:opacity-95"
                   >
                     <Sparkles className="h-3.5 w-3.5" />
                     Scan CodeMind X Backend (Demo)
@@ -700,7 +747,7 @@ export function App() {
                     void runGitHubScan('https://github.com/pallets/click')
                   }}
                   disabled={scanning}
-                  className="btn-3d flex items-center gap-1.5 rounded-lg border border-sky-500/30 bg-sky-500/10 px-4 py-2 text-xs font-medium text-sky-300 hover:bg-sky-500/20"
+                  className="btn-3d cm-accent-chip flex items-center gap-1.5 rounded-lg border px-4 py-2 text-xs font-medium"
                 >
                   <Github className="h-3.5 w-3.5" />
                   Try GitHub Demo (pallets/click)
@@ -716,7 +763,7 @@ export function App() {
                 <button
                   onClick={openZipPicker}
                   disabled={scanning}
-                  className="btn-3d flex items-center gap-1.5 rounded-lg border border-[#2a2f47] bg-[#161927] px-4 py-2 text-xs font-medium text-slate-200 hover:bg-[#1d2133]"
+                  className="btn-3d cm-surface-elevated cm-border flex items-center gap-1.5 rounded-lg border px-4 py-2 text-xs font-medium text-zinc-200 hover:text-white"
                 >
                   <FileArchive className="h-3.5 w-3.5" />
                   Upload .ZIP
@@ -731,6 +778,7 @@ export function App() {
               {activeTab === 'overview' && (
                 <OverviewTab
                   overview={activeScan}
+                  theme={theme}
                   onOpenFile={openFileModal}
                   onNavigateTab={setActiveTab}
                 />
@@ -739,7 +787,7 @@ export function App() {
                 <ExplorerTab scanId={activeScan.id} onOpenModalCode={openFileModal} />
               )}
               {activeTab === 'graph' && (
-                <DependencyGraphView scanId={activeScan.id} onOpenFile={openFileModal} />
+                <DependencyGraphView scanId={activeScan.id} theme={theme} onOpenFile={openFileModal} />
               )}
               {activeTab === 'quality' && (
                 <QualityRiskTab

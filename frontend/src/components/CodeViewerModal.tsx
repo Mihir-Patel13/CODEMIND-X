@@ -142,15 +142,15 @@ export function CodeViewerModal({
   if (!file && !loading) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 perspective-1400">
-      <div className="animate-modal-3d panel-3d flex h-[88vh] w-full max-w-7xl flex-col rounded-xl border border-[#24283d] bg-[#0b0d16] shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4 perspective-1400">
+      <div className="animate-modal-3d panel-3d cm-surface-panel cm-border flex h-[88vh] w-full max-w-7xl flex-col rounded-xl border shadow-2xl overflow-hidden">
         {/* Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1f2336] bg-[#10121c] px-5 py-3.5">
+        <div className="cm-surface-card cm-border flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3.5">
           <div className="flex items-center gap-3 min-w-0">
-            <Code2 className="h-5 w-5 text-sky-400 shrink-0" />
+            <Code2 className="h-5 w-5 cm-accent-text shrink-0" />
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-sm font-semibold text-slate-100 truncate">
+                <span className="font-mono text-sm font-semibold text-zinc-100 truncate">
                   {file?.relative_path ?? 'Loading file...'}
                 </span>
                 {file && file.findings.length > 0 && (
@@ -165,11 +165,11 @@ export function CodeViewerModal({
                 )}
               </div>
               {file && (
-                <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-400 mt-0.5">
+                <div className="flex flex-wrap items-center gap-3 text-[11px] text-zinc-400 mt-0.5">
                   <span>{file.sloc} SLOC</span>
                   <span>Max CC: {file.max_complexity}</span>
                   <span>MI: {file.maintainability_index}</span>
-                  <span className="text-violet-300">
+                  <span className="cm-accent-text">
                     Heuristic Risk: {file.risk_score}/100 ({file.risk_tier.toUpperCase()})
                   </span>
                 </div>
@@ -183,7 +183,7 @@ export function CodeViewerModal({
                 className={`btn-3d flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
                   previewFixedFile
                     ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
-                    : 'border-[#272c44] bg-[#141726] text-slate-300 hover:text-white'
+                    : 'cm-surface-elevated cm-border text-zinc-300 hover:text-white'
                 }`}
               >
                 <Eye className="h-3.5 w-3.5" />
@@ -207,7 +207,7 @@ export function CodeViewerModal({
         ) : (
           <div className="grid flex-1 grid-cols-1 lg:grid-cols-12 overflow-hidden">
             {/* Code Panel */}
-            <div className="lg:col-span-7 overflow-auto border-r border-[#1f2336] bg-[#08090f] p-3 font-mono text-xs">
+            <div className="cm-surface-canvas cm-border lg:col-span-7 overflow-auto border-r p-3 font-mono text-xs">
               {file.parse_error && (
                 <div className="mb-3 flex items-center gap-2 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-rose-200">
                   <AlertTriangle className="h-4 w-4 shrink-0" />
@@ -246,7 +246,7 @@ export function CodeViewerModal({
                         <button
                           onClick={() => void handleGenerateFix(sf)}
                           disabled={fixingId === sf.id}
-                          className="btn-3d flex items-center gap-1 rounded bg-gradient-to-r from-rose-600 to-violet-600 px-2.5 py-0.5 text-[11px] font-semibold text-white hover:opacity-95 shrink-0"
+                          className="btn-3d cm-accent-btn flex items-center gap-1 rounded px-2.5 py-0.5 text-[11px] font-semibold hover:opacity-95 shrink-0"
                         >
                           {fixingId === sf.id ? (
                             <Loader2 className="h-3 w-3 animate-spin" />
@@ -265,8 +265,8 @@ export function CodeViewerModal({
                           : hasRedRisk
                             ? 'border-l-4 border-rose-500 bg-rose-500/15'
                             : inCitationRange
-                              ? 'border-l-2 border-violet-400 bg-violet-500/20'
-                              : 'hover:bg-[#131624]'
+                              ? 'border-l-2 border-zinc-300 bg-white/10'
+                              : 'hover:bg-white/[0.04]'
                       }`}
                     >
                       <span
@@ -298,7 +298,7 @@ export function CodeViewerModal({
             </div>
 
             {/* Right Sidebar: Fix Panel + Findings + Risk Breakdown */}
-            <div className="lg:col-span-5 overflow-y-auto bg-[#0d0f19] p-4 space-y-5">
+            <div className="cm-surface-card lg:col-span-5 overflow-y-auto p-4 space-y-5">
               {fixError && (
                 <div className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">
                   {fixError}
@@ -368,7 +368,7 @@ export function CodeViewerModal({
                       <button
                         onClick={() => void handleApplyToDisk()}
                         disabled={savingDisk}
-                        className="flex items-center gap-1.5 rounded-lg border border-violet-500/40 bg-violet-500/15 px-3 py-1.5 text-xs font-medium text-violet-200 hover:bg-violet-500/25 disabled:opacity-50"
+                        className="btn-3d cm-accent-chip flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium disabled:opacity-50"
                       >
                         <Save className="h-3.5 w-3.5" />
                         {savingDisk ? 'Saving...' : 'Save to Disk'}
@@ -392,7 +392,7 @@ export function CodeViewerModal({
                   </div>
                 </div>
                 {file.findings.length === 0 ? (
-                  <div className="rounded-lg border border-[#1f2336] bg-[#121524] p-3 text-xs text-slate-400">
+                  <div className="cm-surface-panel cm-border rounded-lg border p-3 text-xs text-zinc-400">
                     No red-lined heuristic findings in this file.
                   </div>
                 ) : (
@@ -419,7 +419,7 @@ export function CodeViewerModal({
                           <button
                             onClick={() => void handleGenerateFix(fnd)}
                             disabled={fixingId === fnd.id}
-                            className="flex items-center gap-1 rounded-md bg-gradient-to-r from-rose-600 to-violet-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:opacity-95 disabled:opacity-50"
+                            className="btn-3d cm-accent-btn flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold hover:opacity-95 disabled:opacity-50"
                           >
                             {fixingId === fnd.id ? (
                               <Loader2 className="h-3 w-3 animate-spin" />
@@ -438,26 +438,26 @@ export function CodeViewerModal({
 
               {/* Risk Factors */}
               <div>
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-violet-300 mb-2">
+                <div className="cm-accent-text flex items-center gap-2 text-xs font-semibold uppercase tracking-wider mb-2">
                   <ShieldAlert className="h-4 w-4" />
                   Heuristic Risk Breakdown
                 </div>
                 <div className="space-y-2">
                   {file.risk_breakdown.map((rf) => (
-                    <div key={rf.factor} className="rounded-lg border border-[#1f2336] bg-[#121524] p-2.5">
-                      <div className="flex justify-between text-xs font-medium text-slate-200">
+                    <div key={rf.factor} className="cm-surface-panel cm-border rounded-lg border p-2.5">
+                      <div className="flex justify-between text-xs font-medium text-zinc-200">
                         <span>{rf.factor}</span>
-                        <span className="font-mono text-sky-300">
+                        <span className="cm-accent-text font-mono">
                           {rf.points}/{rf.max_points}
                         </span>
                       </div>
-                      <div className="mt-1 h-1.5 w-full rounded-full bg-[#1e2235] overflow-hidden">
+                      <div className="mt-1 h-1.5 w-full rounded-full bg-zinc-800/80 overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-violet-500 to-sky-400"
+                          className="cm-bar-fill h-full rounded-full"
                           style={{ width: `${Math.min(100, (rf.points / rf.max_points) * 100)}%` }}
                         />
                       </div>
-                      <div className="mt-1 text-[11px] text-slate-400">{rf.detail}</div>
+                      <div className="mt-1 text-[11px] text-zinc-400">{rf.detail}</div>
                     </div>
                   ))}
                 </div>
@@ -465,28 +465,28 @@ export function CodeViewerModal({
 
               {/* Symbols */}
               <div>
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-300 mb-2">
+                <div className="cm-accent-text flex items-center gap-2 text-xs font-semibold uppercase tracking-wider mb-2">
                   <Cpu className="h-4 w-4" />
                   Extracted Symbols ({file.symbols.length})
                 </div>
                 <div className="space-y-1.5 max-h-44 overflow-y-auto pr-1">
                   {file.symbols.length === 0 ? (
-                    <div className="text-xs text-slate-500">No classes or functions extracted.</div>
+                    <div className="text-xs text-zinc-500">No classes or functions extracted.</div>
                   ) : (
                     file.symbols.map((sym) => (
                       <div
                         key={sym.id}
-                        className="rounded-lg border border-[#1f2336] bg-[#121524] px-2.5 py-2 text-xs"
+                        className="cm-surface-panel cm-border rounded-lg border px-2.5 py-2 text-xs"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono font-medium text-slate-100 truncate">
+                          <span className="font-mono font-medium text-zinc-100 truncate">
                             {sym.name}
                           </span>
-                          <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-300">
+                          <span className="cm-surface-elevated rounded px-1.5 py-0.5 text-[10px] text-zinc-300">
                             {sym.symbol_type} · CC {sym.complexity}
                           </span>
                         </div>
-                        <div className="text-[11px] text-slate-400 mt-0.5">
+                        <div className="text-[11px] text-zinc-400 mt-0.5">
                           Lines {sym.start_line}–{sym.end_line} ({sym.line_count} lines)
                         </div>
                       </div>

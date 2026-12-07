@@ -28,19 +28,19 @@ export function QualityRiskTab({ scanId, files, onOpenFile }: QualityRiskTabProp
   return (
     <div className="space-y-6">
       {/* Heuristic Risk Leaderboard with Explainable Breakdown */}
-      <div className="animate-card-3d panel-3d rounded-xl border border-[#1f2336] bg-[#10121c] p-5">
+      <div className="animate-card-3d panel-3d cm-surface-card cm-border rounded-xl border p-5">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
             <div className="flex items-center gap-2">
-              <ShieldAlert className="h-4 w-4 text-violet-400" />
-              <h3 className="text-sm font-semibold text-slate-100">
+              <ShieldAlert className="h-4 w-4 cm-accent-text" />
+              <h3 className="text-sm font-semibold text-zinc-100">
                 Explainable Heuristic Risk Leaderboard
               </h3>
-              <span className="rounded-full border border-violet-500/30 bg-violet-500/10 px-2 py-0.5 text-[10px] font-medium text-violet-300">
+              <span className="cm-accent-chip rounded-full border px-2 py-0.5 text-[10px] font-medium">
                 Heuristic Score (Not ML)
               </span>
             </div>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-zinc-400 mt-1">
               Scores combine Radon complexity, SLOC, NetworkX coupling, and AST heuristic findings with explicit point attribution.
             </p>
           </div>
@@ -52,26 +52,26 @@ export function QualityRiskTab({ scanId, files, onOpenFile }: QualityRiskTabProp
               key={f.id}
               intensity={3}
               staggerMs={idx * 45}
-              className="rounded-xl border border-[#1f2336] bg-[#0b0d16] p-4 panel-3d"
+              className="cm-surface-panel cm-border rounded-xl border p-4 panel-3d"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <button
                   onClick={() => onOpenFile(f.id)}
-                  className="font-mono text-xs font-semibold text-sky-300 hover:underline"
+                  className="cm-accent-text font-mono text-xs font-semibold hover:underline"
                 >
                   {f.relative_path}
                 </button>
                 <div className="flex items-center gap-3">
-                  <span className="text-[11px] text-slate-400">
+                  <span className="text-[11px] text-zinc-400">
                     CC max {f.max_complexity} · {f.sloc} SLOC · MI {f.maintainability_index}
                   </span>
                   <span
-                    className={`rounded-full px-2.5 py-0.5 font-mono text-xs font-bold ${
+                    className={`rounded-full border px-2.5 py-0.5 font-mono text-xs font-bold ${
                       f.risk_tier === 'high'
-                        ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
+                        ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
                         : f.risk_tier === 'medium'
-                          ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                          : 'bg-sky-500/15 text-sky-300 border border-sky-500/30'
+                          ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                          : 'cm-accent-chip'
                     }`}
                   >
                     {f.risk_score} / 100
@@ -91,16 +91,16 @@ export function QualityRiskTab({ scanId, files, onOpenFile }: QualityRiskTabProp
               {/* Factor Bars */}
               <div className="mt-3 grid grid-cols-1 sm:grid-cols-5 gap-2">
                 {f.risk_breakdown.map((b) => (
-                  <div key={b.factor} className="rounded-lg bg-[#111422] p-2 border border-[#1c2033]">
-                    <div className="flex justify-between text-[10px] text-slate-400">
+                  <div key={b.factor} className="cm-surface-canvas cm-border rounded-lg border p-2">
+                    <div className="flex justify-between text-[10px] text-zinc-400">
                       <span className="truncate">{b.factor}</span>
-                      <span className="font-mono text-slate-200 ml-1">
+                      <span className="font-mono text-zinc-200 ml-1">
                         {b.points}/{b.max_points}
                       </span>
                     </div>
-                    <div className="mt-1 h-1 rounded-full bg-[#1e2235] overflow-hidden">
+                    <div className="mt-1 h-1 rounded-full bg-zinc-800/80 overflow-hidden">
                       <div
-                        className="h-full bg-gradient-to-r from-violet-500 to-sky-400"
+                        className="cm-bar-fill h-full"
                         style={{ width: `${Math.min(100, (b.points / b.max_points) * 100)}%` }}
                       />
                     </div>
@@ -112,7 +112,7 @@ export function QualityRiskTab({ scanId, files, onOpenFile }: QualityRiskTabProp
                 {f.risk_reasons.map((r, i) => (
                   <span
                     key={i}
-                    className="rounded-md bg-[#141728] px-2 py-0.5 text-[11px] text-slate-300"
+                    className="cm-surface-elevated rounded-md px-2 py-0.5 text-[11px] text-zinc-300"
                   >
                     • {r}
                   </span>
@@ -124,21 +124,21 @@ export function QualityRiskTab({ scanId, files, onOpenFile }: QualityRiskTabProp
       </div>
 
       {/* Findings Table */}
-      <div className="animate-card-3d panel-3d rounded-xl border border-[#1f2336] bg-[#10121c] p-5" style={{ animationDelay: '160ms' }}>
+      <div className="animate-card-3d panel-3d cm-surface-card cm-border rounded-xl border p-5" style={{ animationDelay: '160ms' }}>
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-2">
             <AlertTriangle className="h-4 w-4 text-amber-400" />
-            <h3 className="text-sm font-semibold text-slate-100">
+            <h3 className="text-sm font-semibold text-zinc-100">
               Static & Heuristic Quality Findings ({findings.length})
             </h3>
           </div>
 
           <div className="flex items-center gap-2 text-xs">
-            <Filter className="h-3.5 w-3.5 text-slate-400" />
+            <Filter className="h-3.5 w-3.5 text-zinc-400" />
             <select
               value={severity}
               onChange={(e) => setSeverity(e.target.value as typeof severity)}
-              className="rounded-lg border border-[#23283d] bg-[#08090f] px-2.5 py-1 text-slate-200"
+              className="cm-surface-canvas cm-border rounded-lg border px-2.5 py-1 text-zinc-200"
             >
               <option value="all">All Severities</option>
               <option value="high">High</option>
@@ -148,7 +148,7 @@ export function QualityRiskTab({ scanId, files, onOpenFile }: QualityRiskTabProp
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="rounded-lg border border-[#23283d] bg-[#08090f] px-2.5 py-1 text-slate-200"
+              className="cm-surface-canvas cm-border rounded-lg border px-2.5 py-1 text-zinc-200"
             >
               <option value="all">All Categories</option>
               <option value="complexity">Complexity</option>
@@ -160,8 +160,8 @@ export function QualityRiskTab({ scanId, files, onOpenFile }: QualityRiskTabProp
 
         <div className="space-y-2.5">
           {findings.length === 0 ? (
-            <div className="flex items-center gap-2 rounded-lg border border-[#1f2336] bg-[#0b0d16] p-4 text-xs text-slate-400">
-              <Info className="h-4 w-4 text-sky-400" />
+            <div className="cm-surface-panel cm-border flex items-center gap-2 rounded-lg border p-4 text-xs text-zinc-400">
+              <Info className="h-4 w-4 cm-accent-text" />
               No heuristic findings match the selected filters.
             </div>
           ) : (
@@ -170,7 +170,7 @@ export function QualityRiskTab({ scanId, files, onOpenFile }: QualityRiskTabProp
               return (
                 <div
                   key={fnd.id}
-                  className="row-3d rounded-lg border border-[#1f2336] bg-[#0b0d16] p-3.5 text-xs"
+                  className="row-3d cm-surface-panel cm-border rounded-lg border p-3.5 text-xs"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
@@ -180,12 +180,12 @@ export function QualityRiskTab({ scanId, files, onOpenFile }: QualityRiskTabProp
                             ? 'bg-rose-500/20 text-rose-300'
                             : fnd.severity === 'warning'
                               ? 'bg-amber-500/20 text-amber-300'
-                              : 'bg-sky-500/20 text-sky-300'
+                              : 'cm-accent-chip'
                         }`}
                       >
                         {fnd.severity}
                       </span>
-                      <span className="font-mono text-violet-300">{fnd.rule_id}</span>
+                      <span className="cm-accent-text font-mono">{fnd.rule_id}</span>
                       <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-300">
                         {fnd.finding_kind === 'parse_error' ? 'Parse Error' : 'Heuristic Finding'}
                       </span>

@@ -1,4 +1,9 @@
 import { useEffect, useRef } from 'react'
+import type { ThemeMode } from '../types/theme'
+
+interface HoloField3DProps {
+  theme: ThemeMode
+}
 
 interface Star3D {
   x: number
@@ -7,7 +12,7 @@ interface Star3D {
   vx: number
   vy: number
   vz: number
-  hue: string
+  toneIdx: number
 }
 
 const PHI = (1 + Math.sqrt(5)) / 2
@@ -66,10 +71,12 @@ function rotatePoint(
 }
 
 /**
- * Full-viewport 3D holographic particle & wireframe geodesic canvas reacting to mouse depth.
+ * Full-viewport 3D holographic particle & wireframe geodesic canvas themed in Black or Blue-Black.
  */
-export function HoloField3D() {
+export function HoloField3D({ theme }: HoloField3DProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
+  const themeRef = useRef<ThemeMode>(theme)
+  themeRef.current = theme
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -101,7 +108,7 @@ export function HoloField3D() {
       vx: (Math.random() - 0.5) * 0.35,
       vy: (Math.random() - 0.5) * 0.28,
       vz: -(0.5 + Math.random() * 0.9),
-      hue: idx % 3 === 0 ? '56, 189, 248' : idx % 3 === 1 ? '139, 92, 246' : '52, 211, 153',
+      toneIdx: idx % 3,
     }))
 
     let targetMx = 0
@@ -129,13 +136,20 @@ export function HoloField3D() {
       mx += (targetMx - mx) * 0.05
       my += (targetMy - my) * 0.05
 
+      const isBlue = themeRef.current === 'blue-black'
+      const starPalette = isBlue
+        ? ['56, 189, 248', '37, 99, 235', '125, 211, 252']
+        : ['244, 244, 245', '161, 161, 170', '113, 113, 122']
+      const linkRgb = isBlue ? '56, 189, 248' : '212, 212, 216'
+      const wireEdgeRgb = isBlue ? '37, 99, 235' : '161, 161, 170'
+      const wireNodeRgb = isBlue ? '56, 189, 248' : '244, 244, 245'
+
       ctx.clearRect(0, 0, width, height)
 
-      // 1. Project 3D starfield & neural links
       const fov = 520
       const cx = width * 0.5 + mx * 36
       const cy = height * 0.45 + my * 26
-      const projected: { sx: number; sy: number; z: number; alpha: number; hue: string }[] = []
+      const projected: { sx: number; sy: number; z: number; alpha: number }[] = []
 
       for (const s of stars) {
         if (!reducedMotion) {
@@ -152,17 +166,16 @@ export function HoloField3D() {
         const sx = cx + s.x * scale
         const sy = cy + s.y * scale
         const alpha = Math.max(0.08, Math.min(0.75, 1 - s.z / 1000))
-        projected.push({ sx, sy, z: s.z, alpha, hue: s.hue })
+        projected.push({ sx, sy, z: s.z, alpha })
 
         if (sx >= -20 && sx <= width + 20 && sy >= -20 && sy <= height + 20) {
-          ctx.fillStyle = `rgba(${s.hue}, ${alpha})`
+          ctx.fillStyle = `rgba(${starPalette[s.toneIdx]}, ${alpha})`
           ctx.beginPath()
           ctx.arc(sx, sy, Math.max(0.9, 2.5 * scale), 0, Math.PI * 2)
           ctx.fill()
         }
       }
 
-      // Neural proximity threads
       ctx.lineWidth = 0.7
       for (let i = 0; i < projected.length; i++) {
         for (let j = i + 1; j < projected.length; j++) {
@@ -171,7 +184,7 @@ export function HoloField3D() {
           const dist = Math.hypot(a.sx - b.sx, a.sy - b.sy)
           if (dist < 135) {
             const lineAlpha = (1 - dist / 135) * 0.16 * Math.min(a.alpha, b.alpha)
-            ctx.strokeStyle = `rgba(56, 189, 248, ${lineAlpha.toFixed(3)})`
+            ctx.strokeStyle = `rgba(${linkRgb}, ${lineAlpha.toFixed(3)})`
             ctx.beginPath()
             ctx.moveTo(a.sx, a.sy)
             ctx.lineTo(b.sx, b.sy)
@@ -180,7 +193,6 @@ export function HoloField3D() {
         }
       }
 
-      // 2. Project floating 3D holographic geodesic polyhedron in top-right space
       const icoRadius = Math.min(width, height) * 0.17
       const icoCx = width * 0.84 - mx * 28
       const icoCy = height * 0.28 - my * 22
@@ -201,8 +213,8 @@ export function HoloField3D() {
       for (const [a, b] of ICO_EDGES) {
         const va = pVerts[a]
         const vb = pVerts[b]
-        const depthAlpha = Math.max(0.06, Math.min(0.32, (va.z + vb.z + 2.4) * 0.08))
-        ctx.strokeStyle = `rgba(139, 92, 246, ${depthAlpha.toFixed(3)})`
+        const depthAlpha = Math.max(0.08, Math.min(0.36, (va.z + vb.z + 2.4) * 0.085))
+        ctx.strokeStyle = `rgba(${wireEdgeRgb}, ${depthAlpha.toFixed(3)})`
         ctx.lineWidth = 1.15
         ctx.beginPath()
         ctx.moveTo(va.x, va.y)
@@ -211,8 +223,8 @@ export function HoloField3D() {
       }
 
       for (const pv of pVerts) {
-        const vAlpha = Math.max(0.15, Math.min(0.65, (pv.z + 1.4) * 0.26))
-        ctx.fillStyle = `rgba(56, 189, 248, ${vAlpha.toFixed(3)})`
+        const vAlpha = Math.max(0.18, Math.min(0.7, (pv.z + 1.4) * 0.27))
+        ctx.fillStyle = `rgba(${wireNodeRgb}, ${vAlpha.toFixed(3)})`
         ctx.beginPath()
         ctx.arc(pv.x, pv.y, pv.z > 0 ? 2.2 : 1.4, 0, Math.PI * 2)
         ctx.fill()

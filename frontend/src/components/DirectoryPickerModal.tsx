@@ -44,12 +44,12 @@ export function DirectoryPickerModal({
   if (!open) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 perspective-1000">
-      <div className="animate-modal-3d panel-3d w-full max-w-3xl rounded-xl border border-[#24283d] bg-[#10121c] shadow-2xl overflow-hidden">
-        <div className="flex items-center justify-between border-b border-[#1f2336] px-5 py-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 perspective-1000">
+      <div className="animate-modal-3d panel-3d cm-surface-card cm-border w-full max-w-3xl rounded-xl border shadow-2xl overflow-hidden">
+        <div className="cm-border flex items-center justify-between border-b px-5 py-4">
           <div className="flex items-center gap-2.5">
-            <FolderOpen className="h-5 w-5 text-violet-400" />
-            <h2 className="text-sm font-semibold text-slate-100">Browse Any Folder on Your Computer</h2>
+            <FolderOpen className="h-5 w-5 cm-accent-text" />
+            <h2 className="text-sm font-semibold text-zinc-100">Browse Any Folder on Your Computer</h2>
           </div>
           <button
             onClick={onClose}
@@ -82,13 +82,13 @@ export function DirectoryPickerModal({
             {data?.quick_locations && data.quick_locations.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="flex items-center gap-1 text-[11px] font-medium text-slate-400 mr-1">
-                  <Home className="h-3.5 w-3.5 text-violet-400" /> Quick:
+                  <Home className="h-3.5 w-3.5 cm-accent-text" /> Quick:
                 </span>
                 {data.quick_locations.map((loc) => (
                   <button
                     key={loc.path}
                     onClick={() => void loadPath(loc.path)}
-                    className="rounded-md border border-violet-500/30 bg-violet-500/10 px-2.5 py-1 text-[11px] text-violet-200 hover:bg-violet-500/20 transition"
+                    className="btn-3d cm-accent-chip rounded-md border px-2.5 py-1 text-[11px] transition"
                   >
                     {loc.label}
                   </button>
@@ -103,17 +103,17 @@ export function DirectoryPickerModal({
               e.preventDefault()
               if (addressInput.trim()) void loadPath(addressInput.trim())
             }}
-            className="flex items-center gap-2 rounded-lg border border-[#24283d] bg-[#08090f] px-3 py-1.5"
+            className="cm-surface-canvas cm-border flex items-center gap-2 rounded-lg border px-3 py-1.5"
           >
             <input
               value={addressInput}
               onChange={(e) => setAddressInput(e.target.value)}
               placeholder="Paste or type any folder path (e.g. C:\Users\...)..."
-              className="flex-1 bg-transparent font-mono text-xs text-sky-300 focus:outline-none"
+              className="cm-accent-text flex-1 bg-transparent font-mono text-xs focus:outline-none"
             />
             <button
               type="submit"
-              className="flex items-center gap-1 rounded bg-[#181b2a] px-2.5 py-1 text-[11px] text-slate-200 hover:bg-[#23283d]"
+              className="cm-surface-elevated flex items-center gap-1 rounded px-2.5 py-1 text-[11px] text-zinc-200"
             >
               <CornerDownLeft className="h-3 w-3" /> Go
             </button>
@@ -135,7 +135,7 @@ export function DirectoryPickerModal({
           )}
 
           {/* Directory List */}
-          <div className="max-h-72 overflow-y-auto rounded-lg border border-[#1f2336] bg-[#0a0b12] divide-y divide-[#171a29]">
+          <div className="cm-surface-canvas cm-border max-h-72 overflow-y-auto rounded-lg border divide-y divide-zinc-900">
             {loading ? (
               <div className="p-4 text-center text-xs text-slate-400">Reading folders...</div>
             ) : data?.directories.length === 0 ? (
@@ -178,21 +178,21 @@ export function DirectoryPickerModal({
           </div>
         </div>
 
-        <div className="flex items-center justify-between border-t border-[#1f2336] bg-[#0c0e17] px-5 py-3">
-          <span className="font-mono text-[11px] text-slate-500 truncate max-w-md">
+        <div className="cm-surface-panel cm-border flex items-center justify-between border-t px-5 py-3">
+          <span className="font-mono text-[11px] text-zinc-500 truncate max-w-md">
             {data?.current_path}
           </span>
           <div className="flex items-center gap-2">
             <button
               onClick={onClose}
-              className="rounded-lg px-3.5 py-1.5 text-xs text-slate-400 hover:text-slate-200"
+              className="rounded-lg px-3.5 py-1.5 text-xs text-zinc-400 hover:text-zinc-200"
             >
               Cancel
             </button>
             {data?.current_path && (
               <button
                 onClick={() => onSelect(data.current_path)}
-                className="btn-3d rounded-lg bg-gradient-to-r from-violet-600 to-sky-600 px-4 py-1.5 text-xs font-semibold text-white hover:opacity-95"
+                className="btn-3d cm-accent-btn rounded-lg px-4 py-1.5 text-xs font-semibold hover:opacity-95"
               >
                 Scan Current Folder
               </button>
